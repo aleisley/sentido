@@ -1,0 +1,10 @@
+{
+  "required": [
+    "implement-ticket",
+    "validate-change"
+  ],
+  "optional": [
+    "review-pr",
+    "repository-init"
+  ]
+}

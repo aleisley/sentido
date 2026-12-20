@@ -1,0 +1,7 @@
+{
+  "required": [
+    "review-pr",
+    "validate-change"
+  ],
+  "optional": []
+}

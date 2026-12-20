@@ -1,0 +1,10 @@
+{
+  "required": [
+    "develop-skill",
+    "harness-doctor"
+  ],
+  "optional": [
+    "project-doctor",
+    "repository-init"
+  ]
+}

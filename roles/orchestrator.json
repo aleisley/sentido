@@ -1,0 +1,11 @@
+{
+  "required": [
+    "setup-project",
+    "plan-feature",
+    "orchestrate"
+  ],
+  "optional": [
+    "project-doctor",
+    "review-pr"
+  ]
+}
