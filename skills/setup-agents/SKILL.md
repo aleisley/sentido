@@ -1,0 +1,10 @@
+---
+name: setup-agents
+description: Prepare a machine for selected engineering roles.
+---
+
+Read `principles/core.md` from the Sentido checkout. Paths below are relative to that checkout.
+
+Compare the requested preset with the active machine. On Hermes inspect `hermes profile list` and `hermes profile create --help`. Map each requested role using roles.md; leave unselected profiles untouched. A null provider means stop and ask which provider is allowed, not use the default.
+
+Present a per-profile diff of missing roles, provider choices, tools, auth risks and overrides. After explicit approval only, create missing profiles without copying credentials where supported. Verify actual account boundaries before any provider call: default logins may still be readable. Require an isolated environment if policy requires separation. Use interactive provider login, never chat credentials. Verify each selected profile and rerun the comparison; report unresolved items instead of recreating profiles.

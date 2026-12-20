@@ -1,0 +1,10 @@
+---
+name: sync-skills
+description: Reconcile a selected skill set with a reviewed revision.
+---
+
+Read `principles/core.md` from the Sentido checkout. Paths below are relative to that checkout.
+
+Record the selected agent, source revision, installed versions and local modifications. Compare with a trusted pinned commit including its shared references. Report additions, changes, conflicts and removals. Never overwrite local edits or implicitly delete skills.
+
+After approval stage a separate copy, inspect scripts and links, preserve the previous revision and verify discovery in a fresh session. Check a representative task and unrelated profile isolation. Restore the previous selection if verification fails. Record the revision locally, not account information.

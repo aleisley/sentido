@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "planner": {
+      "roles": [
+        "orchestrator"
+      ],
+      "provider": null
+    },
+    "coder": {
+      "roles": [
+        "software-engineer"
+      ],
+      "provider": null
+    },
+    "reviewer": {
+      "roles": [
+        "code-reviewer"
+      ],
+      "provider": null
+    }
+  },
+  "max_parallel_workers": 2,
+  "require_merge_approval": true
+}
