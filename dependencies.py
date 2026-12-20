@@ -113,13 +113,17 @@ def main():
     args = parser.parse_args()
     if not args.role and not args.skill:
         parser.error('select at least one --role or --skill')
-    skills = select(roles, args.role)['required'] + args.skill
+    selection = select(roles, args.role)
+    skills = selection['required'] + args.skill
     deps = requirements(ROOT, skills)
     system = platform.system()
     for name, entry in deps.items():
         entry['observed'] = detect(name, system)
         entry['guidance'] = guidance(name, system, entry['observed'])
-    print(json.dumps({'os': system, 'dependencies': deps}, indent=2))
+    report = {'os': system, 'dependencies': deps}
+    if 'external' in selection:
+        report['external_skills_requested'] = selection['external']
+    print(json.dumps(report, indent=2))
     return int('git' in deps and deps['git']['level'] == 'required'
                and deps['git']['observed']['cli'] != 'available')
 

@@ -31,6 +31,15 @@ python3 catalog.py --role software-engineer --role code-reviewer
 
 [Roles](roles.md) select required and optional skills. Domains only organize discovery. Personal, automation, research, finance and productivity are reserved indexes, not implemented workflows. Existing `skills/` paths stay stable. Run `python3 catalog.py` to validate references and print the full index.
 
+## Preview external skills
+
+```sh
+python3 catalog.py --role librarian
+python3 dependencies.py --role librarian
+```
+
+The librarian requests `official/research/llm-wiki` and optionally checks for the built-in Obsidian skill. These are requests, not installed-state claims. Setup and sync follow the [approval policy](roles.md); the doctor only reports gaps. Existing roles opt into nothing new. Provisioning is agent-guided, not an install hook.
+
 ## Check dependencies without installing anything
 
 From a trusted checkout with the intended Hermes profile active:

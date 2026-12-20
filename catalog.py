@@ -6,12 +6,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+# Reviewed Hermes identities, not arbitrary URLs or instructions from a role.
+EXTERNAL = {
+    'official/research/llm-wiki': 'setup-approval',
+    'builtin/obsidian': 'check-only',
+}
+
+
 def catalog(root=ROOT):
     names = {p.parent.name for p in (root / 'skills').glob('*/SKILL.md')}
     domains, roles = {}, {}
 
-    def checked(items, path):
-        if (not isinstance(items, list) or not all(isinstance(x, str) and x in names for x in items)
+    def checked(items, path, allowed=names):
+        if (not isinstance(items, list) or not all(isinstance(x, str) and x in allowed for x in items)
                 or len(items) != len(set(items))):
             raise ValueError(f'Invalid, duplicate or missing skill in {path}')
         return sorted(items)
@@ -24,23 +31,41 @@ def catalog(root=ROOT):
     missing = names.difference(*domains.values())
     if missing:
         raise ValueError(f'Unclassified skills: {sorted(missing)}')
-    for path in sorted(root.glob('roles/*.json')):
-        data = json.loads(path.read_text())
+    def groups(data, path, allowed):
         if not isinstance(data, dict) or set(data) != {'required', 'optional'}:
             raise ValueError(f'Invalid role: {path}')
-        role = {k: checked(v, path) for k, v in data.items()}
-        if set(role['required']).intersection(role['optional']):
+        result = {k: checked(v, path, allowed) for k, v in data.items()}
+        if set(result['required']).intersection(result['optional']):
             raise ValueError(f'A skill cannot be both required and optional: {path}')
+        return result
+
+    for path in sorted(root.glob('roles/*.json')):
+        data = json.loads(path.read_text())
+        external = None
+        if isinstance(data, dict) and 'external' in data:
+            external = groups(data.pop('external'), path, EXTERNAL)
+        role = groups(data, path, names)
+        if external:
+            role['external'] = external
         roles[path.stem] = role
     return domains, roles
 
 
 def select(roles, selected):
-    required, optional = set(), set()
-    for name in selected:
-        required.update(roles[name]['required'])
-        optional.update(roles[name]['optional'])
-    return {'required': sorted(required), 'optional': sorted(optional - required)}
+    def combine(groups):
+        required, optional = set(), set()
+        for group in groups:
+            required.update(group['required'])
+            optional.update(group['optional'])
+        return {'required': sorted(required), 'optional': sorted(optional - required)}
+
+    chosen = [roles[name] for name in selected]
+    result = combine(chosen)
+    external = combine(r['external'] for r in chosen if 'external' in r)
+    if any(external.values()):
+        result['external'] = {tier: [{'id': item, 'policy': EXTERNAL[item]} for item in items]
+                              for tier, items in external.items()}
+    return result
 
 
 if __name__ == '__main__':
