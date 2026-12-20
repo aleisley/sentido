@@ -21,7 +21,21 @@ Ask your agent: “Read `skills/setup-project/SKILL.md` from my Sentido checkout
 
 See [roles](roles.md), [shared principles](principles/core.md) and the [ticket template](templates/ticket.md). Use the [personal](environments/personal.example.json) or [work](environments/work.example.json) preset as an example. Keep actual settings outside this repository. Never put credentials in presets. A missing work provider requires a decision, never fallback.
 
+## Ask before acting
+
+Ask your agent to read [explain](skills/explain/SKILL.md) from this checkout and answer your question. In a Hermes profile where the skill is installed, try:
+
+```text
+/explain Can we work on a Django project without AGENTS.md?
+/explain Why use separate worktrees?
+/explain Can we automatically deploy to Kubernetes after merge?
+```
+
+The answer distinguishes documented workflows from verified tools and automation. It does not execute the requested task. No target repository is needed. If the checkout is outside `~/sentido`, give its path explicitly. See [example checks](skills/explain/checks.md).
+
 ## Catalog
+
+- [explain](skills/explain/SKILL.md) — Ask what Sentido can do and what is still needed.
 
 - [setup-agents](skills/setup-agents/SKILL.md) — Prepare a machine for selected engineering roles.
 - [setup-project](skills/setup-project/SKILL.md) — Discover a project stack without modifying the repository.
