@@ -1,0 +1,10 @@
+[
+  "setup-project",
+  "project-doctor",
+  "repository-init",
+  "plan-feature",
+  "orchestrate",
+  "implement-ticket",
+  "validate-change",
+  "review-pr"
+]

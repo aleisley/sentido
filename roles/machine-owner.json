@@ -1,0 +1,11 @@
+{
+  "required": [
+    "explain",
+    "setup-agents",
+    "sync-skills",
+    "harness-doctor"
+  ],
+  "optional": [
+    "setup-project"
+  ]
+}

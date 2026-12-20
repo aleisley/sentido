@@ -1,6 +1,6 @@
 # sentido
 
-Engineering workflows for agents, starting with Hermes. Use a trusted checkout alongside any project; no copying into the target repository is necessary.
+Composable agent skills for Hermes and other assistants. Engineering is the first populated specialist domain. Use a trusted checkout alongside any project; no copying into the target repository is necessary.
 
 ## Try it without changing a project
 
@@ -17,9 +17,19 @@ Replace `.` with the project path. The report lists manifest signals, existing g
 
 ## Use a skill
 
-Ask your agent: “Read `skills/setup-project/SKILL.md` from my Sentido checkout and inspect this project without editing it.” Give the agent both paths. Keep this checkout intact for shared references. These are agent instructions, not registered slash commands or a background service. Only the report and tests run as standalone programs.
+Ask your agent: “Read `skills/setup-project/SKILL.md` from my Sentido checkout and inspect this project without editing it.” Give the agent both paths. Keep this checkout intact for shared references. These are agent instructions, not registered slash commands or a background service. The report and catalog are read-only Python tools.
 
 See [roles](roles.md), [shared principles](principles/core.md) and the [ticket template](templates/ticket.md). Use the [personal](environments/personal.example.json) or [work](environments/work.example.json) preset as an example. Keep actual settings outside this repository. Never put credentials in presets. A missing work provider requires a decision, never fallback.
+
+## Find skills without installing them
+
+```sh
+python3 catalog.py --domain engineering
+python3 catalog.py --role personal-assistant
+python3 catalog.py --role software-engineer --role code-reviewer
+```
+
+[Roles](roles.md) select required and optional skills. Domains only organize discovery. Personal, automation, research, finance and productivity are reserved indexes, not implemented workflows. Existing `skills/` paths stay stable. Run `python3 catalog.py` to validate references and print the full index.
 
 ## Ask before acting
 
