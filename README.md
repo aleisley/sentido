@@ -1,6 +1,6 @@
-# Engineering Skills
+# sentido
 
-A portable library of engineering practices for Hermes and other coding agents. The goal is to keep the way we work consistent even when the computer, provider, or project changes.
+A portable collection of principles, skills and workflows for configuring and improving AI agents, starting with software engineering in Hermes. The goal is to keep the way we work consistent even when the computer, provider, or project changes.
 
 **Status: design only.** No setup commands or automation are implemented yet.
 
