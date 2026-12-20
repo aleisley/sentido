@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.yml
+/environments/private/
+/auth.json
