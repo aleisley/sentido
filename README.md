@@ -29,7 +29,13 @@ python3 catalog.py --role personal-assistant
 python3 catalog.py --role software-engineer --role code-reviewer
 ```
 
-[Roles](roles.md) select required and optional skills. Domains only organize discovery. Personal, automation, research, finance and productivity are reserved indexes, not implemented workflows. Existing `skills/` paths stay stable. Run `python3 catalog.py` to validate references and print the full index.
+[Roles](roles.md) select required and optional skills. Domains only organize discovery. Personal, automation, finance and productivity are reserved indexes, not implemented workflows. Existing `skills/` paths stay stable. Run `python3 catalog.py` to validate references and print the full index.
+
+## Create a Librarian bot
+
+On a machine with Hermes and a trusted Sentido checkout, tell the agent: “Read `skills/setup-agents/SKILL.md` in this checkout and create a Librarian bot.” If the launcher is installed, use `/setup-agents create a Librarian bot`. See the [setup procedure](skills/setup-agents/librarian.md). This is guided setup, not an automatic plugin hook.
+
+The private profile combines librarian and researcher roles. [collect-sources](skills/collect-sources/SKILL.md) gathers approved sources; [discover-connections](skills/discover-connections/SKILL.md) links evidence and proposes hypotheses. No topics, sources, logins, schedules or actual notes ship with Sentido. Existing vaults need SCHEMA.md, index.md and log.md; connecting does not rewrite them. A new folder must be opened separately in Obsidian.
 
 ## Preview external skills
 

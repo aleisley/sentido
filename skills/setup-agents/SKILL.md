@@ -1,9 +1,11 @@
 ---
 name: setup-agents
-description: Prepare a machine for selected engineering roles.
+description: Provision selected agent roles, including a Librarian bot.
 ---
 
 Read `principles/core.md` from the Sentido checkout. Paths below are relative to that checkout.
+
+For “create a Librarian bot” follow [Librarian setup](librarian.md) alongside these checks. Do not provision engineering roles by default.
 
 Preview `python3 catalog.py --role ROLE` for the selected roles. For `external` entries follow [external skill policy](../../roles.md#external-skills). Include exact IDs and target profile in the approval preview; apply only approved selections after the profile exists.
 
