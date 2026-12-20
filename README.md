@@ -1,23 +1,41 @@
 # sentido
 
-A portable collection of principles, skills and workflows for configuring and improving AI agents, starting with software engineering in Hermes. The goal is to keep the way we work consistent even when the computer, provider, or project changes.
+Engineering workflows for agents, starting with Hermes. Use a trusted checkout alongside any project; no copying into the target repository is necessary.
 
-**Status: design only.** No setup commands or automation are implemented yet.
+## Try it without changing a project
 
-## First milestone: a read-only setup report
+From this checkout with Python 3.10+ (standard library only):
 
-Given an environment preset and a project path, report which agent roles, provider connections, and stack-specific practices are present, missing, or unverified. Explain each proposed change before applying anything. Never print credentials or silently fall back to a personal account for work.
+```sh
+python3 report.py . --preset environments/work.example.json
+python3 -m unittest discover -s tests -v
+```
 
-Example: on a work laptop with a Python API, recommend the approved work provider and relevant Python practices. Leave the everyday assistant and unrelated TypeScript skills alone.
+Replace `.` with the project path. The report lists manifest signals, existing guides, places to look for validation commands, and available language practices. It reads the optional preset for requested roles, not real account state. Providers and profiles remain **unverified**. It never runs target code, writes project files or contacts a provider. It skips hidden directories, dependency/build folders and symlinks, and stops after 2,000 directories. Manifest names are hints, not proof of the full stack.
 
-## Design
+**Existing repository?** Work in its current layout. Missing instructions are fine. A session-only map is enough. Discuss any agent-friendly refactor separately in planning; a scan is not consent to scaffold, migrate or create tickets.
 
-- **Machine setup** selects providers, tools and role assignments. Keep real settings local; share sanitized examples only. Repeated setup should preserve intentional overrides.
-- **Project setup** detects the stack from repository evidence, reads local instructions and proposes missing practices. Reuse existing skills before creating new ones.
-- **Composition** combines shared principles with task, language and framework guidance. Decide once, reuse the result and make the smallest complete change.
-- **Ownership** keeps project quirks in the application and company policy in private storage. Generalize and test reusable improvements before proposing a PR here. Never auto-publish local learning.
-- **Diagnostics** evaluate each agent against its role. Measure changes against representative tasks before adopting them.
+## Use a skill
 
-## Delivery workflow
+Ask your agent: “Read `skills/setup-project/SKILL.md` from my Sentido checkout and inspect this project without editing it.” Give the agent both paths. Keep this checkout intact for shared references. These are agent instructions, not registered slash commands or a background service. Only the report and tests run as standalone programs.
 
-Investigate the codebase, discuss options and agree on the solution before creating tickets. Each ticket includes implementation, tests and runtime validation. Run independent tickets in separate worktrees with isolated test resources. Review the evidence before opening a PR. After verifying merge into `main`, remove the clean ticket worktree and release dependent tickets to Ready.
+See [roles](roles.md), [shared principles](principles/core.md) and the [ticket template](templates/ticket.md). Use the [personal](environments/personal.example.json) or [work](environments/work.example.json) preset as an example. Keep actual settings outside this repository. Never put credentials in presets. A missing work provider requires a decision, never fallback.
+
+## Catalog
+
+- [setup-agents](skills/setup-agents/SKILL.md) — Prepare a machine for selected engineering roles.
+- [setup-project](skills/setup-project/SKILL.md) — Discover a project stack without modifying the repository.
+- [repository-init](skills/repository-init/SKILL.md) — Initialize an approved new project or separately approved adoption.
+- [plan-feature](skills/plan-feature/SKILL.md) — Investigate and agree on a feature or bug fix before coding.
+- [orchestrate](skills/orchestrate/SKILL.md) — Schedule approved tickets and reconcile worktrees after merge.
+- [implement-ticket](skills/implement-ticket/SKILL.md) — Deliver a scoped feature, refactor or regression fix.
+- [validate-change](skills/validate-change/SKILL.md) — Check behavior against acceptance criteria before review.
+- [review-pr](skills/review-pr/SKILL.md) — Review changes and prepare a pull request with evidence.
+- [harness-doctor](skills/harness-doctor/SKILL.md) — Audit a selected role without changing its environment.
+- [project-doctor](skills/project-doctor/SKILL.md) — Assess project navigability without imposing a layout.
+- [develop-skill](skills/develop-skill/SKILL.md) — Turn repeatable gaps into reviewed, reusable skills.
+- [sync-skills](skills/sync-skills/SKILL.md) — Reconcile a selected skill set with a reviewed revision.
+
+## Scope
+
+Machine-specific settings stay local. Organization-specific guidance stays private. General improvements enter this library through reviewed PRs. Agent instructions guide decisions but do not enforce permissions, schedule workers or provision accounts by themselves.

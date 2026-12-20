@@ -5,3 +5,5 @@
 *.local.yml
 /environments/private/
 /auth.json
+__pycache__/
+*.local.json

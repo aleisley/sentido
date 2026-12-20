@@ -1,0 +1,24 @@
+{
+  "agents": {
+    "planner": {
+      "roles": [
+        "orchestrator"
+      ],
+      "provider": "openai-codex"
+    },
+    "coder": {
+      "roles": [
+        "software-engineer"
+      ],
+      "provider": "openai-codex"
+    },
+    "reviewer": {
+      "roles": [
+        "code-reviewer"
+      ],
+      "provider": "openai-codex"
+    }
+  },
+  "max_parallel_workers": 2,
+  "require_merge_approval": true
+}
