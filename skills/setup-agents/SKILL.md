@@ -5,6 +5,10 @@ description: Prepare a machine for selected engineering roles.
 
 Read `principles/core.md` from the Sentido checkout. Paths below are relative to that checkout.
 
+For each selected profile, run `python3 -B dependencies.py --role ROLE` in the trusted Sentido checkout with the intended Hermes profile active. Repeat `--role` for combined roles; include `--skill setup-agents` only when assessing optional notes and memory tools. If the target profile does not exist, distinguish machine checks from unverified profile state. Without Python, inspect the selected skills’ dependencies.json files manually.
+
+Explain missing requirements, disabled integrations and unverified checks separately. Block only affected steps. CodeGraph is experimental; optional tools never block setup. Give OS-appropriate manual guidance, then let the user install and repeat the check. Never install packages, elevate privileges, execute manifest commands or enable integrations during dependency checks.
+
 Use `roles.md` and `roles/*.json` for role selections; `core/skills.json` and `domains/*/skills.json` are discovery indexes only. Combine required skills, leave optional skills opt-in, and distinguish catalog entries from installed skills.
 
 Compare the requested preset with the active machine. On Hermes inspect `hermes profile list` and `hermes profile create --help`. Map each requested role using roles.md; leave unselected profiles untouched. A null provider means stop and ask which provider is allowed, not use the default.

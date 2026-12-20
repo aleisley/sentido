@@ -1,0 +1,8 @@
+{
+  "required": [
+    "git"
+  ],
+  "optional": [
+    "codegraph"
+  ]
+}

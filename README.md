@@ -31,6 +31,19 @@ python3 catalog.py --role software-engineer --role code-reviewer
 
 [Roles](roles.md) select required and optional skills. Domains only organize discovery. Personal, automation, research, finance and productivity are reserved indexes, not implemented workflows. Existing `skills/` paths stay stable. Run `python3 catalog.py` to validate references and print the full index.
 
+## Check dependencies without installing anything
+
+From a trusted checkout with the intended Hermes profile active:
+
+```sh
+python3 -B dependencies.py --role software-engineer
+python3 -B dependencies.py --skill setup-agents
+```
+
+Combine roles or add explicit skills with repeated flags. Only required role skills and explicit additions are checked. A skill may declare `dependencies.json` beside `SKILL.md`, e.g. `{"required":["git"],"optional":["codegraph"]}`. No file means no declared dependencies. Only known identifiers are accepted, never executable recipes. Git is the only permitted hard requirement. CodeGraph is experimental. Obsidian and Mnemosyne are optional even for machine setup.
+
+The checker uses PATH, common app locations and read-only Hermes inventory commands. It does not install, enable, or test credentials. A disabled integration differs from an absent listing; neither proves a tool is unusable elsewhere. Review manual guidance and rerun after your own changes. Exit 1 for missing required Git, 0 otherwise on a successful check. Optional gaps never block work.
+
 ## Ask before acting
 
 Ask your agent to read [explain](skills/explain/SKILL.md) from this checkout and answer your question. In a Hermes profile where the skill is installed, try:
