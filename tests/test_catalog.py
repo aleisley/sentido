@@ -35,3 +35,38 @@ class CatalogTests(unittest.TestCase):
             (root / 'core/skills.json').write_text('["missing"]')
             with self.assertRaisesRegex(ValueError, 'missing skill'):
                 catalog(root)
+
+    def test_external_scope_and_repeat(self):
+        _, roles = catalog()
+        for name in roles.keys() - {'librarian'}:
+            self.assertNotIn('external', select(roles, [name]))
+        plan = select(roles, ['librarian'])
+        self.assertEqual(plan, select(roles, ['librarian', 'researcher', 'librarian']))
+        self.assertEqual(plan['external'], {
+            'required': [{'id': 'official/research/llm-wiki', 'policy': 'setup-approval'}],
+            'optional': [{'id': 'builtin/obsidian', 'policy': 'check-only'}],
+        })
+
+    def test_required_wins_across_roles(self):
+        _, roles = catalog()
+        roles['extra'] = {'required': [], 'optional': [], 'external': {
+            'required': ['builtin/obsidian'], 'optional': ['official/research/llm-wiki']}}
+        plan = select(roles, ['extra', 'librarian'])['external']
+        self.assertEqual(len(plan['required']), 2)
+        self.assertEqual(plan['optional'], [])
+
+    def test_untrusted_or_invalid_external(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'core').mkdir()
+            (root / 'core/skills.json').write_text('[]')
+            (root / 'roles').mkdir()
+            wiki = 'official/research/llm-wiki'
+            for external in [None, {'install': 'command'},
+                             {'required': [wiki, wiki], 'optional': []},
+                             {'required': [wiki], 'optional': [wiki]},
+                             {'required': ['official/other/llm-wiki'], 'optional': []}]:
+                (root / 'roles/test.json').write_text(json.dumps({
+                    'required': [], 'optional': [], 'external': external}))
+                with self.assertRaises(ValueError):
+                    catalog(root)
