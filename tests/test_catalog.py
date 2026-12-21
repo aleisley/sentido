@@ -36,6 +36,14 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'missing skill'):
                 catalog(root)
 
+    def test_librarian_curation(self):
+        domains, roles = catalog()
+        self.assertIn('curate-knowledge', domains['research'])
+        plan = select(roles, ['librarian', 'librarian'])
+        self.assertEqual(plan['required'].count('curate-knowledge'), 1)
+        self.assertIn('explain', plan['required'])
+        self.assertNotIn('curate-knowledge', select(roles, ['researcher'])['required'])
+
     def test_external_scope_and_repeat(self):
         _, roles = catalog()
         for name in roles.keys() - {'librarian'}:

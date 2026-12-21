@@ -35,7 +35,7 @@ python3 catalog.py --role software-engineer --role code-reviewer
 
 On a machine with Hermes and a trusted Sentido checkout, tell the agent: “Read `skills/setup-agents/SKILL.md` in this checkout and create a Librarian bot.” If the launcher is installed, use `/setup-agents create a Librarian bot`. See the [setup procedure](skills/setup-agents/librarian.md). This is guided setup, not an automatic plugin hook.
 
-The private profile combines librarian and researcher roles. [collect-sources](skills/collect-sources/SKILL.md) gathers approved sources; [discover-connections](skills/discover-connections/SKILL.md) links evidence and proposes hypotheses. No topics, sources, logins, schedules or actual notes ship with Sentido. Existing vaults need SCHEMA.md, index.md and log.md; connecting does not rewrite them. A new folder must be opened separately in Obsidian.
+The private profile combines librarian and researcher roles. [collect-sources](skills/collect-sources/SKILL.md) gathers approved sources; [discover-connections](skills/discover-connections/SKILL.md) links evidence and proposes hypotheses; [curate-knowledge](skills/curate-knowledge/SKILL.md) turns approved readings into summaries and linked concepts. No topics, sources, logins, schedules or actual notes ship with Sentido. Existing vaults need SCHEMA.md, index.md and log.md; connecting does not rewrite them. A new folder must be opened separately in Obsidian.
 
 ## Preview external skills
 
@@ -44,7 +44,7 @@ python3 catalog.py --role librarian
 python3 dependencies.py --role librarian
 ```
 
-The librarian requests `official/research/llm-wiki` and optionally checks for the built-in Obsidian skill. These are requests, not installed-state claims. Setup and sync follow the [approval policy](roles.md); the doctor only reports gaps. Existing roles opt into nothing new. Provisioning is agent-guided, not an install hook.
+The librarian requires the internal `curate-knowledge` skill, requests `official/research/llm-wiki` and optionally checks for the built-in Obsidian skill. These are requests, not installed-state claims. Setup and sync follow the [approval policy](roles.md); the doctor only reports gaps. Other roles are unchanged. Provisioning is agent-guided, not an install hook.
 
 ## Check dependencies without installing anything
 
@@ -75,6 +75,7 @@ The answer distinguishes documented workflows from verified tools and automation
 
 - [explain](skills/explain/SKILL.md) — Ask what Sentido can do and what is still needed.
 
+- [curate-knowledge](skills/curate-knowledge/SKILL.md) — Turn approved sources into standalone summaries and linked concepts.
 - [setup-agents](skills/setup-agents/SKILL.md) — Prepare a machine for selected engineering roles.
 - [setup-project](skills/setup-project/SKILL.md) — Discover a project stack without modifying the repository.
 - [repository-init](skills/repository-init/SKILL.md) — Initialize an approved new project or separately approved adoption.
