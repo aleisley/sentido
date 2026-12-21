@@ -1,5 +1,5 @@
 {
-  "required": ["explain", "collect-sources", "discover-connections"],
+  "required": ["explain", "collect-sources", "discover-connections", "curate-knowledge"],
   "optional": [],
   "external": {
     "required": ["official/research/llm-wiki"],
